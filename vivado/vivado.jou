@@ -45,3 +45,16 @@ set_property -dict [list \
   CONFIG.PSU__UART1__PERIPHERAL__IO {MIO 36 .. 37} \
 ] [get_bd_cells zynq_ultra_ps_e_0]
 endgroup
+save_bd_design
+validate_bd_design
+save_bd_design
+reset_run synth_1
+reset_run design_1_zynq_ultra_ps_e_0_1_synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+wait_on_run impl_1
+write_hw_platform -fixed -include_bit -force -file C:/Users/ayesha.javaid/kria_counter/uart1_enabled.xsa
+set_property PROBES.FILE {} [get_hw_devices xck26_0]
+set_property FULL_PROBES.FILE {} [get_hw_devices xck26_0]
+set_property PROGRAM.FILE {C:/Users/ayesha.javaid/kria_counter/kria_counter.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xck26_0]
+program_hw_devices [get_hw_devices xck26_0]
+refresh_hw_device [lindex [get_hw_devices xck26_0] 0]

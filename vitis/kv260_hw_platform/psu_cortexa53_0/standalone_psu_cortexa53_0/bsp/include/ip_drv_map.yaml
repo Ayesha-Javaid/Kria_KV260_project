@@ -304,6 +304,9 @@ psu_ttc_8:
 psu_ttc_9:
 - psu_ttc
 - ttcps
+psu_uart_1:
+- psu_uart
+- uartps
 psu_wdt_0:
 - psu_wdt
 - wdtps

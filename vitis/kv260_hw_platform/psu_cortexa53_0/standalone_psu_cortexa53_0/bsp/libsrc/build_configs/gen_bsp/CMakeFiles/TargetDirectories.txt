@@ -130,6 +130,13 @@ C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/CMakeFiles/install.dir
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/CMakeFiles/install/local.dir
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/CMakeFiles/install/strip.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/uartps.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/edit_cache.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/rebuild_cache.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/list_install_components.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/install.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/install/local.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/CMakeFiles/install/strip.dir
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/CMakeFiles/wdtps.dir
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/CMakeFiles/edit_cache.dir
 C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/CMakeFiles/rebuild_cache.dir

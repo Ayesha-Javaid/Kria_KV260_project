@@ -57,7 +57,8 @@ if {$::dispatch::connected} {
 
 OPTRACE "design_1_zynq_ultra_ps_e_0_1_synth_1" START { ROLLUP_AUTO }
 set_param general.usePosixSpawnForFork 1
-set_msg_config -id {HDL-1065} -limit 10000
+set_param bd.open.in_stealth_mode 1
+set_param xicom.use_bs_reader 1
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
@@ -77,7 +78,7 @@ set_property ip_output_repo c:/Users/ayesha.javaid/kria_counter/kria_counter.cac
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_ip -quiet c:/Users/ayesha.javaid/kria_counter/kria_counter.srcs/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_1/design_1_zynq_ultra_ps_e_0_1.xci
+read_ip -quiet C:/Users/ayesha.javaid/kria_counter/kria_counter.srcs/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_1/design_1_zynq_ultra_ps_e_0_1.xci
 set_property used_in_implementation false [get_files -all c:/Users/ayesha.javaid/kria_counter/kria_counter.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_1/design_1_zynq_ultra_ps_e_0_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/ayesha.javaid/kria_counter/kria_counter.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_1/design_1_zynq_ultra_ps_e_0_1.xdc]
 

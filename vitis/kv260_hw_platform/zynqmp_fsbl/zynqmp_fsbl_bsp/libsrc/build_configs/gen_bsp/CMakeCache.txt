@@ -298,7 +298,7 @@ XILFFS_ramfs_start_addr:STRING=
 
 //Enables the file system in Read_Only mode if true. ZynqMP fsbl
 // will set this to true
-XILFFS_read_only:BOOL=ON
+XILFFS_read_only:BOOL=True
 
 //Configures relative path feature (valid values 0 to 2).
 XILFFS_set_fs_rpath:STRING=0
@@ -314,7 +314,7 @@ XILFFS_use_lfn:STRING=0
 
 //Disable(0) or Enable(1) f_mkfs function. ZynqMP fsbl will set
 // this to false
-XILFFS_use_mkfs:BOOL=OFF
+XILFFS_use_mkfs:BOOL=False
 
 //Enables the string functions (valid values 0 to 2).
 XILFFS_use_strfunc:STRING=0
@@ -397,7 +397,7 @@ XILSECURE_secure_environment:BOOL=OFF
 //Enables decryption of bitstream to memory and then writes it
 // to PCAP, allows calculation of sha on decrypted bitstream in
 // chunks valid only for ZynqMP FSBL BSP
-XILSECURE_tpm_support:BOOL=ON
+XILSECURE_tpm_support:BOOL=True
 
 //Enable Interval Timer
 XILTIMER_en_interval_timer:BOOL=OFF
@@ -654,6 +654,15 @@ ttcps_IS_TOP_LEVEL:STATIC=OFF
 ttcps_SOURCE_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/ttcps/src
 
 //Value Computed by CMake
+uartps_BINARY_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src
+
+//Value Computed by CMake
+uartps_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+uartps_SOURCE_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/uartps/src
+
+//Value Computed by CMake
 wdtps_BINARY_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src
 
 //Value Computed by CMake
@@ -826,7 +835,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=47
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=48
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -892,9 +901,9 @@ standalone_profile_timer-STRINGS:INTERNAL=None
 //STRINGS property for variable: standalone_sleep_timer
 standalone_sleep_timer-STRINGS:INTERNAL=None
 //STRINGS property for variable: standalone_stdin
-standalone_stdin-STRINGS:INTERNAL=None;psu_coresight_0
+standalone_stdin-STRINGS:INTERNAL=None;psu_uart_1;psu_coresight_0
 //STRINGS property for variable: standalone_stdout
-standalone_stdout-STRINGS:INTERNAL=None;psu_coresight_0
+standalone_stdout-STRINGS:INTERNAL=None;psu_uart_1;psu_coresight_0
 //STRINGS property for variable: standalone_ttc_select_cntr
 standalone_ttc_select_cntr-STRINGS:INTERNAL=None
 

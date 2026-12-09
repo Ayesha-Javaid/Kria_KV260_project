@@ -20,7 +20,7 @@
         };
 
         cpus_a53: cpus-a53@0 {
-                phandle = <0x91>;
+                phandle = <0x92>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -122,13 +122,14 @@
                  <0x0 0xff120000 &ttc3 0x0 0xff120000 0x0 0x10000>,
                  <0x0 0xff130000 &ttc6 0x0 0xff130000 0x0 0x10000>,
                  <0x0 0xff140000 &ttc9 0x0 0xff140000 0x0 0x10000>,
+                 <0x0 0xff010000 &uart1 0x0 0xff010000 0x0 0x10000>,
                  <0x0 0xff150000 &lpd_watchdog 0x0 0xff150000 0x0 0x10000>,
                  <0x0 0xfd4d0000 &watchdog0 0x0 0xfd4d0000 0x0 0x10000>;
                 #ranges-address-cells = <0x2>;
                 #ranges-size-cells = <0x2>;
 
                 psu_cortexa53_0: cpu@0 {
-                        phandle = <0x7e>;
+                        phandle = <0x7f>;
                         #cooling-cells = <0x2>;
                         compatible = "arm,cortex-a53";
                         device_type = "cpu";
@@ -156,7 +157,7 @@
                 };
 
                 psu_cortexa53_1: cpu@1 {
-                        phandle = <0x7f>;
+                        phandle = <0x80>;
                         #cooling-cells = <0x2>;
                         compatible = "arm,cortex-a53";
                         device_type = "cpu";
@@ -179,7 +180,7 @@
                 };
 
                 psu_cortexa53_2: cpu@2 {
-                        phandle = <0x80>;
+                        phandle = <0x81>;
                         #cooling-cells = <0x2>;
                         compatible = "arm,cortex-a53";
                         device_type = "cpu";
@@ -202,7 +203,7 @@
                 };
 
                 psu_cortexa53_3: cpu@3 {
-                        phandle = <0x81>;
+                        phandle = <0x82>;
                         #cooling-cells = <0x2>;
                         compatible = "arm,cortex-a53";
                         device_type = "cpu";
@@ -225,7 +226,7 @@
                 };
 
                 L2: l2-cache {
-                        phandle = <0x68>;
+                        phandle = <0x69>;
                         compatible = "cache";
                         cache-level = <0x2>;
                         cache-unified;
@@ -235,7 +236,7 @@
                         entry-method = "psci";
 
                         CPU_SLEEP_0: cpu-sleep-0 {
-                                phandle = <0x67>;
+                                phandle = <0x68>;
                                 compatible = "arm,idle-state";
                                 arm,psci-suspend-param = <0x40000000>;
                                 local-timer-stop;
@@ -247,7 +248,7 @@
         };
 
         cpu_opp_table: opp-table-cpu {
-                phandle = <0x66>;
+                phandle = <0x67>;
                 compatible = "operating-points-v2";
                 opp-shared;
 
@@ -277,7 +278,7 @@
         };
 
         zynqmp_ipi: zynqmp-ipi {
-                phandle = <0x98>;
+                phandle = <0x99>;
                 bootph-all;
                 compatible = "xlnx,zynqmp-ipi-mailbox";
                 interrupt-parent = <&gic>;
@@ -288,7 +289,7 @@
                 ranges;
 
                 ipi_mailbox_pmu1: mailbox@ff9905c0 {
-                        phandle = <0x82>;
+                        phandle = <0x83>;
                         bootph-all;
                         compatible = "xlnx,zynqmp-ipi-dest-mailbox";
                         reg = <0x0 0xff9905c0 0x0 0x20 0x0 0xff9905e0 0x0 0x20 0x0 0xff990e80 0x0 0x20 0x0 0xff990ea0 0x0 0x20>;
@@ -316,14 +317,14 @@
         firmware {
 
                 zynqmp_firmware: zynqmp-firmware {
-                        phandle = <0x72>;
+                        phandle = <0x73>;
                         compatible = "xlnx,zynqmp-firmware";
                         #power-domain-cells = <0x1>;
                         method = "smc";
                         bootph-all;
 
                         zynqmp_power: power-management {
-                                phandle = <0x9a>;
+                                phandle = <0x9b>;
                                 bootph-all;
                                 compatible = "xlnx,zynqmp-power";
                                 interrupt-parent = <&gic>;
@@ -342,104 +343,104 @@
                                         #size-cells = <0x1>;
 
                                         soc_revision: soc-revision@0 {
-                                                phandle = <0x9b>;
+                                                phandle = <0x9c>;
                                                 reg = <0x0 0x4>;
                                         };
 
                                         efuse_dna: efuse-dna@c {
-                                                phandle = <0x9c>;
+                                                phandle = <0x9d>;
                                                 reg = <0xc 0xc>;
                                         };
 
                                         efuse_usr0: efuse-usr0@20 {
-                                                phandle = <0x9d>;
+                                                phandle = <0x9e>;
                                                 reg = <0x20 0x4>;
                                         };
 
                                         efuse_usr1: efuse-usr1@24 {
-                                                phandle = <0x9e>;
+                                                phandle = <0x9f>;
                                                 reg = <0x24 0x4>;
                                         };
 
                                         efuse_usr2: efuse-usr2@28 {
-                                                phandle = <0x9f>;
+                                                phandle = <0xa0>;
                                                 reg = <0x28 0x4>;
                                         };
 
                                         efuse_usr3: efuse-usr3@2c {
-                                                phandle = <0xa0>;
+                                                phandle = <0xa1>;
                                                 reg = <0x2c 0x4>;
                                         };
 
                                         efuse_usr4: efuse-usr4@30 {
-                                                phandle = <0xa1>;
+                                                phandle = <0xa2>;
                                                 reg = <0x30 0x4>;
                                         };
 
                                         efuse_usr5: efuse-usr5@34 {
-                                                phandle = <0xa2>;
+                                                phandle = <0xa3>;
                                                 reg = <0x34 0x4>;
                                         };
 
                                         efuse_usr6: efuse-usr6@38 {
-                                                phandle = <0xa3>;
+                                                phandle = <0xa4>;
                                                 reg = <0x38 0x4>;
                                         };
 
                                         efuse_usr7: efuse-usr7@3c {
-                                                phandle = <0xa4>;
+                                                phandle = <0xa5>;
                                                 reg = <0x3c 0x4>;
                                         };
 
                                         efuse_miscusr: efuse-miscusr@40 {
-                                                phandle = <0xa5>;
+                                                phandle = <0xa6>;
                                                 reg = <0x40 0x4>;
                                         };
 
                                         efuse_chash: efuse-chash@50 {
-                                                phandle = <0xa6>;
+                                                phandle = <0xa7>;
                                                 reg = <0x50 0x4>;
                                         };
 
                                         efuse_pufmisc: efuse-pufmisc@54 {
-                                                phandle = <0xa7>;
+                                                phandle = <0xa8>;
                                                 reg = <0x54 0x4>;
                                         };
 
                                         efuse_sec: efuse-sec@58 {
-                                                phandle = <0xa8>;
+                                                phandle = <0xa9>;
                                                 reg = <0x58 0x4>;
                                         };
 
                                         efuse_spkid: efuse-spkid@5c {
-                                                phandle = <0xa9>;
+                                                phandle = <0xaa>;
                                                 reg = <0x5c 0x4>;
                                         };
 
                                         efuse_aeskey: efuse-aeskey@60 {
-                                                phandle = <0xaa>;
+                                                phandle = <0xab>;
                                                 reg = <0x60 0x20>;
                                         };
 
                                         efuse_ppk0hash: efuse-ppk0hash@a0 {
-                                                phandle = <0xab>;
+                                                phandle = <0xac>;
                                                 reg = <0xa0 0x30>;
                                         };
 
                                         efuse_ppk1hash: efuse-ppk1hash@d0 {
-                                                phandle = <0xac>;
+                                                phandle = <0xad>;
                                                 reg = <0xd0 0x30>;
                                         };
 
                                         efuse_pufuser: efuse-pufuser@100 {
-                                                phandle = <0xad>;
+                                                phandle = <0xae>;
                                                 reg = <0x100 0x7f>;
                                         };
                                 };
                         };
 
                         zynqmp_pcap: pcap {
-                                phandle = <0x88>;
+                                phandle = <0x89>;
                                 compatible = "xlnx,zynqmp-pcap-fpga";
                         };
 
@@ -457,14 +458,14 @@
                         };
 
                         modepin_gpio: gpio {
-                                phandle = <0x8f>;
+                                phandle = <0x90>;
                                 compatible = "xlnx,zynqmp-gpio-modepin";
                                 gpio-controller;
                                 #gpio-cells = <0x2>;
                         };
 
                         zynqmp_clk: clock-controller {
-                                phandle = <0x69>;
+                                phandle = <0x6a>;
                                 bootph-all;
                                 #clock-cells = <0x1>;
                                 compatible = "xlnx,zynqmp-clk";
@@ -485,7 +486,7 @@
         };
 
         fpga_full: fpga-region {
-                phandle = <0xae>;
+                phandle = <0xaf>;
                 compatible = "fpga-region";
                 fpga-mgr = <&zynqmp_pcap>;
                 #address-cells = <0x2>;
@@ -528,7 +529,7 @@
         };
 
         tsens_apu: thermal-sensor-apu {
-                phandle = <0x89>;
+                phandle = <0x8a>;
                 compatible = "generic-adc-thermal";
                 #thermal-sensor-cells = <0x0>;
                 io-channels = <&xilinx_ams 0x7>;
@@ -536,7 +537,7 @@
         };
 
         tsens_rpu: thermal-sensor-rpu {
-                phandle = <0x8b>;
+                phandle = <0x8c>;
                 compatible = "generic-adc-thermal";
                 #thermal-sensor-cells = <0x0>;
                 io-channels = <&xilinx_ams 0x8>;
@@ -544,7 +545,7 @@
         };
 
         tsens_pl: thermal-sensor-pl {
-                phandle = <0x8c>;
+                phandle = <0x8d>;
                 compatible = "generic-adc-thermal";
                 #thermal-sensor-cells = <0x0>;
                 io-channels = <&xilinx_ams 0x14>;
@@ -561,14 +562,14 @@
                         trips {
 
                                 apu_passive: passive {
-                                        phandle = <0x8a>;
+                                        phandle = <0x8b>;
                                         temperature = <0x16b48>;
                                         hysteresis = <0xdac>;
                                         type = "passive";
                                 };
 
                                 apu_critical: critical {
-                                        phandle = <0xaf>;
+                                        phandle = <0xb0>;
                                         temperature = <0x178f4>;
                                         hysteresis = <0xdac>;
                                         type = "critical";
@@ -617,7 +618,7 @@
         };
 
         amba_rpu: rpu-bus {
-                phandle = <0x6a>;
+                phandle = <0x6b>;
                 compatible = "indirect-bus";
                 #address-cells = <0x2>;
                 #size-cells = <0x1>;
@@ -1499,8 +1500,34 @@
                         lop-dynamic-ttc-node = <0x1>;
                 };
 
+                uart1: serial@ff010000 {
+                        phandle = <0x64>;
+                        bootph-all;
+                        compatible = "xlnx,zynqmp-uart", "cdns,uart-r1p12";
+                        status = "okay";
+                        interrupt-parent = <&gic>;
+                        interrupts = <0x0 0x16 0x4>;
+                        reg = <0x0 0xff010000 0x0 0x1000>;
+                        clock-names = "uart_clk", "pclk";
+                        power-domains = <&zynqmp_firmware 0x22>;
+                        resets = <&zynqmp_reset 0x23>;
+                        clocks = <&zynqmp_clk 0x39>,
+                         <&zynqmp_clk 0x1f>;
+                        assigned-clocks = <&zynqmp_clk 0x39>;
+                        xlnx,clock-freq = <0x5f5dd19>;
+                        u-boot,dm-pre-reloc;
+                        xlnx,uart-board-interface = "custom";
+                        xlnx,has-modem = <0x0>;
+                        xlnx,ip-name = "psu_uart";
+                        xlnx,baudrate = <0x1c200>;
+                        cts-override;
+                        port-number = <0x0>;
+                        xlnx,uart-clk-freq-hz = <0x5f5dd19>;
+                        xlnx,name = "psu_uart_1";
+                };
+
                 watchdog0: watchdog@fd4d0000 {
-                        phandle = <0x65>;
+                        phandle = <0x66>;
                         compatible = "cdns,wdt-r1p2";
                         status = "okay";
                         interrupt-parent = <&gic>;
@@ -1516,7 +1543,7 @@
                 };
 
                 lpd_watchdog: watchdog@ff150000 {
-                        phandle = <0x64>;
+                        phandle = <0x65>;
                         compatible = "cdns,wdt-r1p2";
                         status = "okay";
                         interrupt-parent = <&gic>;
@@ -1716,7 +1743,7 @@
                 };
 
                 psu_r5_tcm_ram_0: psu_r5_tcm_ram@0 {
-                        phandle = <0x70>;
+                        phandle = <0x71>;
                         compatible = "xlnx,psu-r5-tcm-ram-1.0";
                         status = "okay";
                         power-domains = <&zynqmp_firmware 0xf>;
@@ -1726,7 +1753,7 @@
                 };
 
                 psu_r5_1_btcm: psu_r5_1_btcm@20000 {
-                        phandle = <0x75>;
+                        phandle = <0x76>;
                         xlnx,power-domain = <0x10>;
                         compatible = "xlnx,psu-r5-1-btcm-1.0";
                         status = "okay";
@@ -1748,7 +1775,7 @@
                 };
 
                 psu_r5_1_atcm: psu_r5_1_atcm@0 {
-                        phandle = <0x74>;
+                        phandle = <0x75>;
                         xlnx,power-domain = <0xf>;
                         compatible = "xlnx,psu-r5-1-atcm-1.0";
                         status = "okay";
@@ -1781,7 +1808,7 @@
                 };
 
                 psu_r5_0_btcm: psu_r5_0_btcm@20000 {
-                        phandle = <0x6f>;
+                        phandle = <0x70>;
                         xlnx,power-domain = <0x12>;
                         compatible = "xlnx,psu-r5-0-btcm-1.0";
                         status = "okay";
@@ -1814,7 +1841,7 @@
                 };
 
                 psu_r5_0_atcm: psu_r5_0_atcm@0 {
-                        phandle = <0x6e>;
+                        phandle = <0x6f>;
                         xlnx,power-domain = <0x11>;
                         compatible = "xlnx,psu-r5-0-atcm-1.0";
                         status = "okay";
@@ -2260,7 +2287,7 @@
         };
 
         pss_ref_clk: pss-ref-clk {
-                phandle = <0x83>;
+                phandle = <0x84>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -2269,7 +2296,7 @@
         };
 
         video_clk: video-clk {
-                phandle = <0x84>;
+                phandle = <0x85>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -2278,7 +2305,7 @@
         };
 
         pss_alt_ref_clk: pss-alt-ref-clk {
-                phandle = <0x85>;
+                phandle = <0x86>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -2287,7 +2314,7 @@
         };
 
         gt_crx_ref_clk: gt-crx-ref-clk {
-                phandle = <0x87>;
+                phandle = <0x88>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -2296,7 +2323,7 @@
         };
 
         aux_ref_clk: aux-ref-clk {
-                phandle = <0x86>;
+                phandle = <0x87>;
                 bootph-all;
                 compatible = "fixed-clock";
                 #clock-cells = <0x0>;
@@ -2310,7 +2337,7 @@
                 compatible = "simple-bus";
                 #address-cells = <0x2>;
                 #size-cells = <0x2>;
-                firmware-name = "hello_world_project.bit.bin";
+                firmware-name = "uart1_enabled.bit.bin";
 
                 axi_gpio_0: gpio@a0000000 {
                         phandle = <0xb>;
@@ -2378,13 +2405,14 @@
         };
 
         chosen {
-                stdout-path = "serial0:115200n8";
                 bootargs = "earlycon console=ttyPS0,115200 clk_ignore_unused init_fatal_sh=1";
+                stdout-path = "serial0:115200n8";
         };
 
         aliases {
-                serial0 = "/axi/coresight@fe800000";
+                serial0 = "/axi/serial@ff010000";
                 spi0 = "/axi/spi@ff0f0000";
+                serial1 = "/axi/coresight@fe800000";
                 i2c0 = "/axi/i2c@ff030000";
         };
 
@@ -2465,6 +2493,7 @@
                 rtc = "/axi/rtc@ffa60000";
                 smmu = "/axi/iommu@fd800000";
                 spi1 = "/axi/spi@ff050000";
+                uart1 = "/axi/serial@ff010000";
                 watchdog0 = "/axi/watchdog@fd4d0000";
                 lpd_watchdog = "/axi/watchdog@ff150000";
                 xilinx_ams = "/axi/ams@ffa50000";

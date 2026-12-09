@@ -1,6 +1,7 @@
 create libxil.a
 addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/zdma/src/libzdma.a
 addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/libwdtps.a
+addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/libuartps.a
 addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
 addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src/libsysmonpsu.a
 addlib C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src/libspips.a

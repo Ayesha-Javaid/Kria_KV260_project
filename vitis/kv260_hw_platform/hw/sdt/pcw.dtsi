@@ -1694,6 +1694,19 @@
 		xlnx,iic-board-interface = "custom";
 		xlnx,name = "psu_i2c_1";
 	};
+	&uart1 {
+		status = "okay";
+		xlnx,clock-freq = <99999001>;
+		u-boot,dm-pre-reloc;
+		xlnx,uart-board-interface = "custom";
+		xlnx,has-modem = <0>;
+		xlnx,ip-name = "psu_uart";
+		xlnx,baudrate = <115200>;
+		cts-override;
+		port-number = <0>;
+		xlnx,uart-clk-freq-hz = <99999001>;
+		xlnx,name = "psu_uart_1";
+	};
 	&ams_ps {
 		status = "okay";
 	};

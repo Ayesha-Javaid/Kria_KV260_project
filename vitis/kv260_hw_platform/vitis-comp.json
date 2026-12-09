@@ -3,8 +3,8 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "C:/Users/ayesha.javaid/kria_counter/hello_world_project.xsa",
-    "xsaPathInPlatform": "kv260_hw_platform/hw/hello_world_project.xsa",
+    "xsa": "C:/Users/ayesha.javaid/kria_counter/uart1_enabled.xsa",
+    "xsaPathInPlatform": "kv260_hw_platform/hw/uart1_enabled.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",
     "isCustomFSBL": false,

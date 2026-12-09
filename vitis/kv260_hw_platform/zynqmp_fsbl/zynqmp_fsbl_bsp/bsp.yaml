@@ -103,9 +103,10 @@ os_config:
       permission: read_write
       type: string
       value: psu_coresight_0
-      default: psu_coresight_0
+      default: psu_uart_1
       options:
       - None
+      - psu_uart_1
       - psu_coresight_0
       description: stdin peripheral
     standalone_stdout:
@@ -113,9 +114,10 @@ os_config:
       permission: read_write
       type: string
       value: psu_coresight_0
-      default: psu_coresight_0
+      default: psu_uart_1
       options:
       - None
+      - psu_uart_1
       - psu_coresight_0
       description: stdout peripheral
     standalone_ttc_select_cntr:
@@ -454,6 +456,10 @@ drv_info:
     driver: ttcps
     ip_name: psu_ttc
     path: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ttcps_v3_22
+  psu_uart_1:
+    driver: uartps
+    ip_name: psu_uart
+    path: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\uartps_v3_17
   psu_wdt_0:
     driver: wdtps
     ip_name: psu_wdt

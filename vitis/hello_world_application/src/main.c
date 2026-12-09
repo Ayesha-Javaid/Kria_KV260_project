@@ -32,6 +32,9 @@ int main(void)
     xil_printf("Value received from PL: 0x%08x\r\n",
                (unsigned int)value);
 
+while (1) {
+    value = XGpio_DiscreteRead(&Gpio, 1);
+
     if (value == PL_SIGNATURE) {
         xil_printf("Hello World from PL!\r\n");
     }
@@ -39,9 +42,6 @@ int main(void)
         xil_printf("Unexpected value from PL!\r\n");
     }
 
-    // Keep the application running
-    while (1) {
-    }
-
-    return 0;
+    for (volatile int i = 0; i < 10000000; i++);
+}
 }

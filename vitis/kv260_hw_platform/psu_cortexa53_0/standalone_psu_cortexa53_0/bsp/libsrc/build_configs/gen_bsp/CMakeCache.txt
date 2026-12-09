@@ -118,13 +118,13 @@ CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/CMakeFiles/pkgRedirects
 
 //No help, variable specified on the command line.
-CMAKE_INCLUDE_PATH:UNINITIALIZED=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/include
+CMAKE_INCLUDE_PATH:UNINITIALIZED=C:\Users\ayesha.javaid\kria_hello_world_vitis\kv260_hw_platform\psu_cortexa53_0\standalone_psu_cortexa53_0\bsp\include
 
 //Install path prefix, prepended onto install directories.
 CMAKE_INSTALL_PREFIX:PATH=C:/Program Files (x86)/bsp
 
 //No help, variable specified on the command line.
-CMAKE_LIBRARY_PATH:UNINITIALIZED=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/lib
+CMAKE_LIBRARY_PATH:UNINITIALIZED=C:\Users\ayesha.javaid\kria_hello_world_vitis\kv260_hw_platform\psu_cortexa53_0\standalone_psu_cortexa53_0\bsp\lib
 
 //Path to a program.
 CMAKE_LINKER:FILEPATH=C:/AMDDesignTools/2025.2/Vitis/gnu/aarch64/nt/aarch64-none/bin/aarch64-none-elf-ld.exe
@@ -156,7 +156,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELEASE:STRING=
 CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
 //No help, variable specified on the command line.
-CMAKE_MODULE_PATH:UNINITIALIZED=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp
+CMAKE_MODULE_PATH:UNINITIALIZED=C:\Users\ayesha.javaid\kria_hello_world_vitis\kv260_hw_platform\psu_cortexa53_0\standalone_psu_cortexa53_0\bsp
 
 //Path to a program.
 CMAKE_NM:FILEPATH=C:/AMDDesignTools/2025.2/Vitis/gnu/aarch64/nt/aarch64-none/bin/aarch64-none-elf-nm.exe
@@ -213,7 +213,7 @@ CMAKE_SKIP_INSTALL_RPATH:BOOL=NO
 CMAKE_SKIP_RPATH:BOOL=NO
 
 //Specs file path for using CMAKE toolchain files
-CMAKE_SPECS_FILE:STRING=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/Xilinx.spec
+CMAKE_SPECS_FILE:STRING=C:\Users\ayesha.javaid\kria_hello_world_vitis\kv260_hw_platform\psu_cortexa53_0\standalone_psu_cortexa53_0\bsp\Xilinx.spec
 
 //Flags used by the linker during the creation of static libraries
 // during all build types.
@@ -239,7 +239,7 @@ CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 CMAKE_STRIP:FILEPATH=C:/AMDDesignTools/2025.2/Vitis/gnu/aarch64/nt/aarch64-none/bin/aarch64-none-elf-strip.exe
 
 //No help, variable specified on the command line.
-CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/cortexa53_toolchain.cmake
+CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=C:\Users\ayesha.javaid\kria_hello_world_vitis\kv260_hw_platform\psu_cortexa53_0\standalone_psu_cortexa53_0\bsp\cortexa53_toolchain.cmake
 
 //If this value is on, makefiles will be generated without the
 // .SILENT directive, and all commands will be echoed to the console
@@ -495,10 +495,10 @@ standalone_profile_timer:STRING=None
 standalone_sleep_timer:STRING=None
 
 //stdin peripheral
-standalone_stdin:STRING=psu_coresight_0
+standalone_stdin:STRING=psu_uart_1
 
 //stdout peripheral
-standalone_stdout:STRING=psu_coresight_0
+standalone_stdout:STRING=psu_uart_1
 
 //Deprecated in favor of xiltimer
 standalone_ttc_select_cntr:STRING=None
@@ -530,6 +530,15 @@ ttcps_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
 ttcps_SOURCE_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/ttcps/src
+
+//Value Computed by CMake
+uartps_BINARY_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src
+
+//Value Computed by CMake
+uartps_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+uartps_SOURCE_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/uartps/src
 
 //Value Computed by CMake
 wdtps_BINARY_DIR:STATIC=C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src
@@ -677,7 +686,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=40
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=41
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -733,9 +742,9 @@ standalone_profile_timer-STRINGS:INTERNAL=None
 //STRINGS property for variable: standalone_sleep_timer
 standalone_sleep_timer-STRINGS:INTERNAL=None
 //STRINGS property for variable: standalone_stdin
-standalone_stdin-STRINGS:INTERNAL=None;psu_coresight_0
+standalone_stdin-STRINGS:INTERNAL=None;psu_uart_1;psu_coresight_0
 //STRINGS property for variable: standalone_stdout
-standalone_stdout-STRINGS:INTERNAL=None;psu_coresight_0
+standalone_stdout-STRINGS:INTERNAL=None;psu_uart_1;psu_coresight_0
 //STRINGS property for variable: standalone_ttc_select_cntr
 standalone_ttc_select_cntr-STRINGS:INTERNAL=None
 

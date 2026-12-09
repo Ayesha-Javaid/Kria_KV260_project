@@ -221,10 +221,10 @@ standalone_profile_timer:STRING=None
 standalone_sleep_timer:STRING=None
 
 // stdin peripheral
-standalone_stdin:STRING=psu_coresight_0
+standalone_stdin:STRING=psu_uart_1
 
 // stdout peripheral
-standalone_stdout:STRING=psu_coresight_0
+standalone_stdout:STRING=psu_uart_1
 
 // Deprecated in favor of xiltimer
 standalone_ttc_select_cntr:STRING=None
