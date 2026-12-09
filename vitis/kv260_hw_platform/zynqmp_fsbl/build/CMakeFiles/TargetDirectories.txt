@@ -1,0 +1,4 @@
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/build/CMakeFiles/fsbl.elf.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/build/CMakeFiles/print_build_info.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/build/CMakeFiles/edit_cache.dir
+C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/zynqmp_fsbl/build/CMakeFiles/rebuild_cache.dir
