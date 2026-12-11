@@ -705,27 +705,6 @@ M_AXI_HPM0_LPD Interface
 | Stop bits | 1 |
 | Flow control | None |
 
-# 11. Lessons Learned
-
-This debugging process provided practical experience with several aspects of FPGA hardware and embedded software development.
-
-1. **PL-to-PS communication:** Implementing a custom PL module and exposing its output to the PS through an AXI GPIO peripheral.
-
-2. **AXI address mapping:** Understanding how a memory-mapped peripheral is accessed by the Cortex-A53.
-
-3. **Bare-metal development:** Initializing and accessing AXI GPIO through the Xilinx standalone driver.
-
-4. **UART peripheral configuration:** Investigating UART control, mode, clock, baud-rate and reset registers.
-
-5. **Zynq UltraScale+ reset architecture:** Using XSDB to inspect peripheral reset registers and identify an asserted UART1 reset.
-
-6. **Vitis debugging:** Using breakpoints, debugger variables, register inspection and XSDB commands to trace application execution.
-
-7. **PS initialization:** Understanding the distinction between application-level and platform-level generated initialization scripts.
-
-8. **Hardware/software integration:** Configuring Vivado, exporting an XSA, updating the Vitis platform and launching a bare-metal application.
-
-9. **Serial debugging:** Identifying the working USB-UART interface and configuring the serial terminal correctly.
 
 # 12. Reproducibility Notes
 
@@ -746,5 +725,130 @@ Changing only the Tcl script path in the hardware launch configuration does not 
 The final goal is to reproduce the PL-to-PS communication and UART output using the standard Vitis launch process, without manually sourcing Tcl scripts or writing peripheral registers through XSDB.
 
 ---
+# References and Technical Resources
 
-**Project outcome:** Successfully established PL-to-PS communication on the AMD Kria KV260 using a custom Verilog module, AXI GPIO, a Cortex-A53 bare-metal application and PS UART1 serial output.
+The following resources were used, or are relevant, for understanding the hardware architecture, register configuration, software drivers, and debugging procedures documented in this project.
+
+## 1. Zynq UltraScale+ MPSoC Architecture and Registers
+
+**AMD UG1085 – Zynq UltraScale+ MPSoC Technical Reference Manual**
+
+https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm
+
+Useful for:
+- Processing System (PS) architecture.
+- Low-Power Domain (LPD) and Full-Power Domain (FPD).
+- PS UART peripheral architecture.
+- Peripheral clocking and reset concepts.
+- PS-to-PL and PL-to-PS connectivity.
+
+**AMD UG1087 – Zynq UltraScale+ Devices Register Reference**
+
+https://docs.amd.com/r/en-US/ug1087-zynq-ultrascale-registers
+
+Particularly relevant register references:
+
+| Register | Address | Purpose |
+|---|---|---|
+| UART1 Control | `0xFF010000` | UART transmitter/receiver control |
+| UART1 Mode | `0xFF010004` | UART data format and operating mode |
+| UART1 Baud Rate Generator | `0xFF010018` | Baud-rate configuration |
+| UART1 Channel Status | `0xFF01002C` | UART FIFO and channel status |
+| UART1 TX/RX FIFO | `0xFF010030` | Transmit and receive data |
+| UART1 Baud Rate Divider | `0xFF010034` | Baud-rate divider |
+| CRL_APB RST_LPD_IOU2 | `0xFF5E0238` | Peripheral reset control |
+
+These references were especially useful when investigating why UART register accesses initially failed and why the UART peripheral was not transmitting.
+
+## 2. AXI GPIO and PL-to-PS Communication
+
+**AMD PG144 – AXI GPIO LogiCORE IP Product Guide**
+
+https://docs.amd.com/r/en-US/pg144-axi-gpio
+
+Useful for:
+- AXI GPIO architecture.
+- Channel 1 data register (`GPIO_DATA`).
+- Channel 1 direction register (`GPIO_TRI`).
+- Input and output configuration.
+- AXI GPIO register offsets.
+
+The AXI GPIO instance in this project is configured as a 32-bit input channel. The PL-generated value `0x48454C4C` is read by the Cortex-A53 through the AXI interface.
+
+## 3. KV260 Board Documentation
+
+**AMD UG1089 – Kria KV260 Vision AI Starter Kit User Guide**
+
+https://docs.amd.com/r/en-US/ug1089-kv260-starter-kit
+
+Useful for:
+- KV260 board architecture and interfaces.
+- USB and serial interfaces.
+- Board power-up and boot process.
+- Vitis platform integration.
+- Board reset and recovery procedures.
+
+## 4. Vitis Embedded Software Development
+
+**AMD UG1400 – Vitis Unified Software Platform Documentation**
+
+https://docs.amd.com/r/en-US/ug1400-vitis-embedded
+
+Useful for:
+- Creating hardware platforms and standalone applications.
+- Application build and launch configurations.
+- Programming the FPGA device.
+- Debugging Cortex-A53 applications.
+- Using the Vitis debugger and serial terminal.
+- Configuring board initialization through Tcl scripts.
+
+**AMD Embedded Software Driver Repository**
+
+https://github.com/Xilinx/embeddedsw
+
+Useful for:
+- Xilinx standalone BSP drivers.
+- AXI GPIO driver implementation (`XGpio`).
+- UARTPS driver implementation (`XUartPs`).
+- Understanding functions such as `XGpio_Initialize()`, `XGpio_DiscreteRead()`, and `XUartPs_SendByte()`.
+
+## 5. Debugging Tools and Commands
+
+**AMD XSDB Documentation**
+
+https://docs.amd.com/r/en-US/ug1400-vitis-embedded
+
+Relevant commands used during debugging:
+
+| Command | Purpose |
+|---|---|
+| `targets` | List available hardware targets |
+| `targets -set <id>` | Select a processor target |
+| `state` | Check processor execution state |
+| `stop` | Halt the selected processor |
+| `mrd <address>` | Read memory-mapped registers |
+| `mwr <address> <value>` | Write to memory-mapped registers |
+| `source <path>` | Execute a Tcl initialization script |
+
+**Important:** Register writes performed during debugging should be treated as diagnostic experiments unless they are deliberately incorporated into the final hardware initialization procedure.
+
+## 6. Project-Specific Debugging Evidence
+
+The following are observations from this project's own debugging sessions, rather than values taken from external documentation:
+
+- AXI GPIO base address: `0xA0000000`.
+- PL-generated signature: `0x48454C4C`.
+- UART1 base address: `0xFF010000`.
+- Initial reset register read: `0x000103EE`.
+- Reset register after the temporary diagnostic modification: `0x000103EA`.
+- UART registers after running the platform-level `psu_init.tcl`:
+  - Control: `0x00000114`
+  - Mode: `0x00000020`
+  - Baud rate generator: `0x0000007C`
+  - Baud rate divider: `0x00000006`
+
+The platform-generated initialization script was ultimately selected in the Vitis launch configuration instead of the application-level initialization script. Serial output was then observed successfully on COM4.
+
+---
+
+**Documentation note:** Register addresses, bit fields, and peripheral behavior should be interpreted using the AMD reference manuals. Values recorded in this project are actual debugging observations and should not be treated as universal reset or configuration values for every Zynq UltraScale+ design.
