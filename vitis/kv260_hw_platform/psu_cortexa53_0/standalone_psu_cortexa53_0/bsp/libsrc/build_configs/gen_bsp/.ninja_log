@@ -350,3 +350,7 @@
 4909	5273	8185044828144407	libsrc/xiltimer/src/CMakeFiles/xiltimer.dir/core/default_timer/globaltimer_sleep.c.obj	6cfe4281657e6490
 5274	5369	8185044829094112	libsrc/xiltimer/src/libxiltimer.a	42f535056a3fa35b
 5236	5411	8185044829510065	libsrc/standalone/src/libxilstandalone.a	552e8df55dbc3cb1
+29	202	0	libsrc/CMakeFiles/combined	691885b6671e2beb
+29	202	0	C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/CMakeFiles/combined	691885b6671e2beb
+18	227	0	CMakeFiles/print_compiler	7c13a8758136dde
+18	227	0	C:/Users/ayesha.javaid/kria_hello_world_vitis/kv260_hw_platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/CMakeFiles/print_compiler	7c13a8758136dde

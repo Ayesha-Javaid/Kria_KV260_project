@@ -3,12 +3,31 @@
 #include "xgpio.h"
 #include "xil_printf.h"
 #include "xstatus.h"
+#include "xuartps_hw.h"
 
 #define GPIO_BASEADDR XPAR_XGPIO_0_BASEADDR
 #define PL_SIGNATURE  0x48454C4C
 
+
 int main(void)
 {
+
+    u32 uart_status = XUartPs_ReadReg(
+    0xFF010000U,
+    XUARTPS_SR_OFFSET
+);
+u32 uart_cr = XUartPs_ReadReg(0xFF010000U, XUARTPS_CR_OFFSET);
+u32 uart_mr = XUartPs_ReadReg(0xFF010000U, XUARTPS_MR_OFFSET);
+u32 uart_baudgen = XUartPs_ReadReg(0xFF010000U, XUARTPS_BAUDGEN_OFFSET);
+u32 uart_bauddiv = XUartPs_ReadReg(0xFF010000U, XUARTPS_BAUDDIV_OFFSET);
+
+    XUartPs_SendByte(0xFF010000U, 'T');
+XUartPs_SendByte(0xFF010000U, 'E');
+XUartPs_SendByte(0xFF010000U, 'S');
+XUartPs_SendByte(0xFF010000U, 'T');
+XUartPs_SendByte(0xFF010000U, '\r');
+XUartPs_SendByte(0xFF010000U, '\n');
+
     XGpio Gpio;
     int Status;
     u32 value;

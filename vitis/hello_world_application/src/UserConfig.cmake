@@ -130,8 +130,8 @@ set(USER_LINKER_SCRIPT "${CMAKE_SOURCE_DIR}/lscript.ld")
 # Add linker options to be passed, they will be added as extra linker options
 # Example : Adding -s will pass -s to the linker.
 set(USER_LINK_OTHER_FLAGS
+    "-Wl,-Map=hello_world_application.map"
 )
-
 # -----------------------------------------
 
 ###   END OF USER SETTINGS SECTION ###
